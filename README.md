@@ -1,6 +1,6 @@
 # AI Agent 工具调用助手
 
-![多步任务编排演示](docs/demo.gif)
+[多步任务编排演示](docs/demo.gif)
 
 > 演示：用户提问「内部文档里三方施工统计分析描述了哪些内容？」→ planner 生成执行计划 → search_docs 工具检索自建知识库 → 归纳生成带依据的回答。完整评测脚本见 [metrics_toolkit/](metrics_toolkit/)。
 
