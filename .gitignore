@@ -1,8 +1,7 @@
 # Python
 backend/.venv/
-backend/__pycache__/
-backend/**/__pycache__/
-backend/*.pyc
+__pycache__/
+*.py[cod]
 backend/.pytest_cache/
 backend/.env
 backend/data/

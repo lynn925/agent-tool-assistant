@@ -928,7 +928,7 @@ Next.js 开发浮标（`nextjs-portal`）会盖住模型切换器的图标区
 
 ```bash
 # backend/.env
-DEEPSEEK_API_KEY=sk-xxxxxxxx
+DEEPSEEK_API_KEY=
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-v4-pro
 ```
@@ -1011,10 +1011,10 @@ RAG 自己的 `/api/chat` 是「检索 + 生成」打包的，但 agent 本来�
 - `similarity` 是换算后的余弦相似度（越大越相似）
 - `rerank_score` 有值说明过了 cross-encoder 重排；模型不可用时降级返回前 top_k
 
-### 18.4 端口：RAG 从 8000 改到 8001
+### 18.4 端口：RAG 从 8000 改到 8010
 
 agent 后端占着 8000。RAG 项目把 `APP_PORT` / `vite` 代理 / 前端 API base
-统一改到 8001（`package.json`、`start-backend.sh`、`.env`、`.env.example`、`vite.config.ts`、`src/lib/api.ts`）。
+统一改到 8010（`package.json`、`start-backend.sh`、`.env`、`.env.example`、`vite.config.ts`、`src/lib/api.ts`）。
 
 ### 18.5 agent 侧：`search_docs` 工具
 
@@ -1059,7 +1059,7 @@ agent 后端占着 8000。RAG 项目把 `APP_PORT` / `vite` 代理 / 前端 API 
 
 ```bash
 # backend/.env
-RAG_API_URL=http://localhost:8001
+RAG_API_URL=http://localhost:8010
 ```
 
 留空 = 不启用，`search_docs` 返回 `{"error": "rag_not_configured"}`。

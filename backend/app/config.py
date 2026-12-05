@@ -21,7 +21,8 @@ class Settings(BaseSettings):
 
     # DeepSeek —— 可选的第二个 provider。
     # 留空就不启用，用户在前端选 DeepSeek 模型时会得到清晰提示。
-    deepseek_api_key: str = "sk-238a6b6600144b59ba0272634d830273"
+    # key 只从 .env 读，不在源码里留默认值 —— 免得跟着 git 走。
+    deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com"
     #: DeepSeek 默认模型（前端切到 deepseek 时用它，除非用户指定了具体模型）
     deepseek_model: str = "deepseek-v4-pro"
@@ -31,7 +32,7 @@ class Settings(BaseSettings):
 
     # 外部 RAG 服务的地址（文档检索工具）。
     # 留空则 search_docs 工具返回 {"error": "rag_not_configured"}。
-    # 例：http://localhost:8001（doc-analysis-rag 的后端端口）
+    # 例：http://localhost:8010（doc-analysis-rag 的后端端口）
     rag_api_url: str = ""
 
     # CORS

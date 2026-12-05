@@ -12,7 +12,7 @@
 
 ## 跑法
 
-1. 启动后端（`npm run dev`，API 在 `:8000`）；涉及内部文档的任务还需启动 RAG 服务（`:8001`）并配好 `backend/.env` 的 `RAG_API_URL`。
+1. 启动后端（`npm run dev`，API 在 `:8000`）；涉及内部文档的任务还需启动 RAG 服务（`:8010`）并配好 `backend/.env` 的 `RAG_API_URL`。
 2. 冒烟测试（先跑 3 条，确认 SSE 解析正常）：
    ```bash
    python metrics_toolkit/agent_metrics_http.py --n 3

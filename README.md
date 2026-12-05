@@ -194,10 +194,14 @@ nodes.py / retry.py 用 get_config() 取（请求级隔离，不污染全局）
 **启用 DeepSeek**：在 `backend/.env` 里填上 key，重启后端：
 
 ```bash
-DEEPSEEK_API_KEY=sk-xxxxxxxx
+DEEPSEEK_API_KEY=
 ```
 
 没配 key 的 provider 在前端会置灰，选不了 —— 选了只会得到一个 401。
+
+> ⚠️ **别把 key 写进源码或 `.env.example`**。这两个文件会跟着 git 走，
+> 真实 key 只放 `backend/.env`（已在 `.gitignore` 里）。
+> 仓库里 `backend/app/config.py` 的默认值一律留空 —— key 只从 `.env` 读。
 
 **路由规则**：模型名以 `deepseek` 开头走 DeepSeek，以 `minimax` 开头走 MiniMax，
 其它走默认 provider。核心逻辑在 [providers.py](file:///Users/xinao/Desktop/ai-project/agent-tool-assistant/backend/app/agent/providers.py)。
@@ -231,7 +235,7 @@ aggregator 用这些片段写最终答案
 **配置**（`backend/.env`）：
 
 ```bash
-RAG_API_URL=http://localhost:8001
+RAG_API_URL=http://localhost:8010
 ```
 
 留空 = 不启用，工具返回 `{"error": "rag_not_configured"}`。
